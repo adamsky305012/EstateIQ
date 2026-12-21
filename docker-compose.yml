@@ -1,0 +1,9 @@
+services:
+  estateiq:
+    build: .
+    container_name: estateiq-api
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_ARTIFACT: /app/artifacts/model_bundle.joblib
+    restart: unless-stopped

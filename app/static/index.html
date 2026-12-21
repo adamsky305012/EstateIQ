@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101a22" />
+  <meta name="description" content="EstateIQ — intelligent California housing value estimates powered by machine learning." />
+  <title>EstateIQ — Property Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="EstateIQ home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15.2 16 5l12 10.2v12H4z"/><path d="M11 27V16h10v11M8 13l8-6.8 8 6.8"/></svg></span>
+        <span>estate<span>iq</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#estimator"><span class="nav-icon">◈</span> Price estimator <span class="nav-dot"></span></a>
+        <a class="nav-link" href="#insights"><span class="nav-icon">▥</span> Market insights</a>
+        <a class="nav-link" href="#methodology"><span class="nav-icon">⌘</span> Model details</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="data-card">
+          <div class="data-card-icon">✳</div>
+          <div><strong>Research-grade data</strong><p>20,640 census districts</p></div>
+          <span class="live-dot"></span>
+        </div>
+        <div class="profile"><div class="avatar">EI</div><div><strong>EstateIQ Studio</strong><span>Project workspace</span></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="top">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong>Price estimator</strong></div>
+        <div class="top-actions"><span class="dataset-status"><i></i> Model service <b id="serviceStatus">Checking</b></span><button class="icon-button" id="helpButton" aria-label="About this project">?</button></div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> PROPERTY INTELLIGENCE <span class="eyebrow-pill">BETA</span></div>
+          <h1>See the value<br>behind <em>every address.</em></h1>
+          <p>Explore a data-driven estimate for a California district. Adjust the property profile and let our model do the analysis.</p>
+          <div class="hero-meta"><span class="meta-icon">✦</span> Powered by machine learning <span class="meta-divider"></span><span>California Housing dataset</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-glow"></div><div class="art-grid"></div>
+          <svg class="house-illustration" viewBox="0 0 440 300" fill="none">
+            <path d="M68 145 220 36l153 109v119H68V145Z" fill="#d5e6dc" fill-opacity=".08" stroke="#c8e3d3" stroke-opacity=".8" stroke-width="2"/>
+            <path d="m47 148 173-124 174 124" stroke="#b9d8c6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M183 264v-84h75v84" fill="#7fba9c" fill-opacity=".25" stroke="#b9d8c6" stroke-width="2"/>
+            <path d="M99 164h55v53H99zM286 164h55v53h-55z" fill="#8ac6a5" fill-opacity=".18" stroke="#b9d8c6" stroke-opacity=".9" stroke-width="2"/>
+            <path d="M126 164v53m-27-26h55m159-27v53m-27-26h55" stroke="#b9d8c6" stroke-opacity=".8" stroke-width="2"/>
+            <path d="M68 264h305" stroke="#b9d8c6" stroke-opacity=".35" stroke-width="2"/>
+            <circle cx="353" cy="66" r="23" stroke="#a8d7b9" stroke-opacity=".5"/><circle cx="353" cy="66" r="5" fill="#b9e3c8"/>
+            <path d="M30 93h30m-15-15v30M379 206h26m-13-13v26" stroke="#a8d7b9" stroke-opacity=".55" stroke-width="1.5"/>
+          </svg>
+          <div class="floating-chip chip-one"><span>↗</span><div><small>DATA-DRIVEN</small><strong>Smart estimates</strong></div></div>
+          <div class="floating-chip chip-two"><span class="chip-spark">✦</span><div><small>MODEL SIGNAL</small><strong>8 property factors</strong></div></div>
+          <div class="art-caption">CALIFORNIA <span>·</span> USA</div>
+        </div>
+      </section>
+
+      <section class="content-grid" id="estimator">
+        <div class="panel form-panel">
+          <div class="panel-heading"><div><div class="section-kicker">01 / PROPERTY PROFILE</div><h2>Tell us about the area</h2><p>Use the district-level averages from your property location.</p></div><span class="step-badge">8 INPUTS</span></div>
+          <form id="estimateForm">
+            <div class="form-section-title"><span>01</span> ECONOMICS & DEMOGRAPHICS</div>
+            <div class="field-grid">
+              <label class="field"><span>Median income <b>ⓘ</b></span><div class="input-wrap"><span class="prefix">$</span><input name="MedInc" type="number" min="0.01" max="20" step="0.1" value="8.5" required><span class="suffix">×10k / yr</span></div><small>District median household income</small></label>
+              <label class="field"><span>District population</span><div class="input-wrap"><input name="Population" type="number" min="1" max="40000" step="1" value="1200" required><span class="suffix">people</span></div><small>Total residents in the area</small></label>
+              <label class="field"><span>Average household size</span><div class="input-wrap"><input name="AveOccup" type="number" min="0.1" max="1250" step="0.1" value="2.8" required><span class="suffix">people</span></div><small>Average occupants per household</small></label>
+              <label class="field"><span>Median house age</span><div class="input-wrap"><input name="HouseAge" type="number" min="1" max="60" step="1" value="25" required><span class="suffix">years</span></div><small>Typical age of homes in the district</small></label>
+            </div>
+            <div class="form-section-title location-title"><span>02</span> HOME CHARACTERISTICS & LOCATION</div>
+            <div class="field-grid">
+              <label class="field"><span>Average rooms</span><div class="input-wrap"><input name="AveRooms" type="number" min="0.1" max="150" step="0.1" value="6.2" required><span class="suffix">/ household</span></div><small>Rooms per household, on average</small></label>
+              <label class="field"><span>Average bedrooms</span><div class="input-wrap"><input name="AveBedrms" type="number" min="0.1" max="35" step="0.1" value="1.1" required><span class="suffix">/ household</span></div><small>Bedrooms per household, on average</small></label>
+              <label class="field"><span>Latitude</span><div class="input-wrap"><input name="Latitude" type="number" min="32" max="42" step="0.01" value="37.7" required><span class="suffix">° N</span></div><small>California latitude (32–42°)</small></label>
+              <label class="field"><span>Longitude</span><div class="input-wrap"><input name="Longitude" type="number" min="-125" max="-114" step="0.01" value="-122.4" required><span class="suffix">° W</span></div><small>California longitude (−125 to −114°)</small></label>
+            </div>
+            <div class="form-footer"><span><i class="secure-icon">⌑</i> Your inputs are processed locally by this service.</span><button class="primary-button" type="submit" id="submitButton"><span>Calculate estimate</span><b>↗</b></button></div>
+          </form>
+        </div>
+
+        <aside class="result-column">
+          <div class="result-card" id="resultCard">
+            <div class="result-top"><div><div class="section-kicker light">02 / YOUR ESTIMATE</div><h2>Estimated value</h2></div><span class="result-icon">✳</span></div>
+            <div class="price-label" id="priceLabel">READY WHEN YOU ARE</div>
+            <div class="price-value" id="priceValue">—<span> USD</span></div>
+            <div class="price-subtitle" id="priceSubtitle">Enter a district profile to generate an estimate.</div>
+            <div class="result-divider"></div>
+            <div class="result-details"><div><span>Selected model</span><strong id="modelName">Awaiting model</strong></div><div><span>Estimate type</span><strong>District median</strong></div></div>
+            <div class="result-note"><span>i</span><p>Historical reference only. This model uses 1990 census data and is not a current property valuation.</p></div>
+            <div class="result-orbit orbit-a"></div><div class="result-orbit orbit-b"></div>
+          </div>
+          <div class="insight-card"><div class="insight-head"><span class="insight-icon">⌁</span><strong>How to read this estimate</strong></div><p>The model estimates the median home value for a census district with similar characteristics — not the price of an individual listing.</p><a href="#methodology">Explore the methodology <span>→</span></a></div>
+        </aside>
+      </section>
+
+      <section class="insights-section" id="insights">
+        <div class="section-header"><div><div class="section-kicker">03 / MODEL PERFORMANCE</div><h2>Built on measurable performance.</h2><p>Two regression approaches are evaluated on the same held-out dataset.</p></div><div class="dataset-tag"><span>●</span> 1990 CENSUS DATA</div></div>
+        <div class="metric-grid">
+          <div class="metric-card"><div class="metric-label">DATASET SIZE <span>↗</span></div><div class="metric-value" id="datasetSize">20,640</div><div class="metric-foot">district observations</div><div class="metric-spark spark-a"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="metric-card"><div class="metric-label">INPUT FEATURES <span>⌘</span></div><div class="metric-value">08</div><div class="metric-foot">numeric predictors</div><div class="feature-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="metric-card"><div class="metric-label">SELECTED MODEL <span>✦</span></div><div class="metric-value model-metric" id="selectedModel">—</div><div class="metric-foot">chosen by lowest RMSE</div><div class="model-line"><span></span></div></div>
+          <div class="metric-card"><div class="metric-label">TEST R² SCORE <span>⌁</span></div><div class="metric-value" id="r2Score">—</div><div class="metric-foot">held-out test performance</div><div class="r2-track"><span id="r2Track"></span></div></div>
+        </div>
+        <div class="comparison-panel">
+          <div class="comparison-title"><div><div class="section-kicker">MODEL BENCHMARK</div><h3>Regression comparison</h3></div><span class="metric-hint">Lower RMSE is better ↓</span></div>
+          <div class="benchmark-table-wrap"><table class="benchmark-table"><thead><tr><th>MODEL</th><th>MAE</th><th>RMSE</th><th>R² SCORE</th><th>STATUS</th></tr></thead><tbody id="benchmarkRows"><tr><td>Random Forest</td><td colspan="4" class="loading-cell">Run the training pipeline to load benchmark results.</td></tr><tr><td>Hist. Gradient Boosting</td><td colspan="4" class="loading-cell">—</td></tr></tbody></table></div>
+          <div class="comparison-foot"><span>ⓘ Metrics are calculated on a fixed 20% test split.</span><span id="benchmarkStatus">Awaiting model report</span></div>
+        </div>
+        <div class="comparison-panel feature-panel">
+          <div class="comparison-title"><div><div class="section-kicker">FEATURE SIGNAL</div><h3>What influences the estimate?</h3></div><span class="metric-hint">Model importance</span></div>
+          <div id="importanceBars" class="importance-bars"><p class="loading-cell">Feature importance will appear after the training pipeline runs.</p></div>
+          <div class="comparison-foot"><span>Relative importance, not causal impact.</span><span>↗ Model insights</span></div>
+        </div>
+      </section>
+
+      <section class="method-section" id="methodology">
+        <div class="method-copy"><div class="section-kicker">04 / TRANSPARENT BY DESIGN</div><h2>From raw data<br>to a reliable estimate.</h2><p>A reproducible pipeline prepares the dataset, benchmarks two algorithms, and exports one portable model for fast inference.</p></div>
+        <div class="pipeline"><div class="pipeline-step"><span>01</span><div><strong>Acquire & clean</strong><small>Public census-derived dataset</small></div><b>↗</b></div><div class="pipeline-connector"></div><div class="pipeline-step"><span>02</span><div><strong>Train & compare</strong><small>Random Forest vs. Gradient Boosting</small></div><b>↗</b></div><div class="pipeline-connector"></div><div class="pipeline-step"><span>03</span><div><strong>Serialize artifact</strong><small>Portable model bundle</small></div><b>↗</b></div><div class="pipeline-connector"></div><div class="pipeline-step"><span>04</span><div><strong>Serve predictions</strong><small>Validated FastAPI endpoint</small></div><b>✓</b></div></div>
+      </section>
+
+      <footer class="footer"><a class="footer-brand" href="#top">estate<span>iq</span></a><span>Data with perspective. Decisions with confidence.</span><span>EDUCATIONAL PROJECT · 2026</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="helpModal" hidden><div class="modal"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div class="section-kicker">ABOUT ESTATEIQ</div><h2>Clarity through data.</h2><p>EstateIQ is an academic end-to-end data product. It uses California Housing census data from 1990 to estimate median district house values. The model is intended for demonstration and learning, not for financial or real-estate decisions.</p><a href="/docs" target="_blank" rel="noreferrer">Explore the API documentation ↗</a></div></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
